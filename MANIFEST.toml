@@ -1,0 +1,157 @@
+# Machine-readable inventory of oxbit-data (public). One [[file]] table per file.
+# sha256 is checked by scripts/verify.sh.
+schema = 1
+
+[[file]]
+path = "eop/finals2000A.all"
+kind = "eop"
+size = 3256912
+sha256 = "83bf1c8c48f8bdf239efc27327757030e58ae4dd8150959a4733138916a65acb"
+origin = "https://datacenter.iers.org/data/9/finals2000A.all ; snapshot as in Orekit 13.1.10 src/test/resources/earth/finals2000A.all"
+licence = "IERS/USNO public product, free use; acknowledgment requested (IERS Rapid Service/Prediction Centre)"
+attribution = "Earth orientation data: IERS Rapid Service/Prediction Centre, US Naval Observatory."
+note = "IERS Rapid Service finals2000A (daily, observed + predicted), historic snapshot used by the oracle"
+used_by = ["oxbit-data/tests/oracle_parity.rs (cache:earth/finals2000A.all)", "oracle/data/run.sh"]
+
+[[file]]
+path = "eop/eopc04_05_IAU2000.07"
+kind = "eop"
+size = 57612
+sha256 = "e53fa390dcec5db892b9f11138e268a239d2ae7a4536ecdf4e0a2079a348fb9a"
+origin = "https://hpiers.obspm.fr/iers/eop/eopc04/ ; Orekit 13.1.10 src/test/resources/2007/"
+licence = "IERS/USNO public product, free use; acknowledgment requested (IERS Rapid Service/Prediction Centre)"
+attribution = "Earth orientation data: IERS Rapid Service/Prediction Centre, US Naval Observatory."
+note = "IERS EOP 05 C04 (IAU2000) 2007"
+used_by = ["starter data (copy; the code repo keeps its own copy for tests)"]
+
+[[file]]
+path = "leap-seconds/UTC-TAI.history"
+kind = "leap-seconds"
+size = 2235
+sha256 = "518db19dfd8ee6847dd3397ac8baf626894794c572184eabf0c178cfaa4df36d"
+origin = "https://hpiers.obspm.fr/iers/bul/bulc/UTC-TAI.history"
+licence = "IERS/USNO/BIPM public product, free use; acknowledgment requested"
+attribution = "Leap-second data: IERS Earth Orientation Centre / US Naval Observatory."
+note = "IERS UTC-TAI.history"
+used_by = ["starter data (copy)"]
+
+[[file]]
+path = "leap-seconds/tai-utc.dat"
+kind = "leap-seconds"
+size = 3516
+sha256 = "2a7495b5e8140ed0805fbd536789f1c992e46e12787b8c1933d042fc00228dd3"
+origin = "https://maia.usno.navy.mil/ser7/tai-utc.dat"
+licence = "IERS/USNO/BIPM public product, free use; acknowledgment requested"
+attribution = "Leap-second data: IERS Earth Orientation Centre / US Naval Observatory."
+note = "USNO tai-utc.dat"
+used_by = ["starter data (copy)"]
+
+[[file]]
+path = "leap-seconds/LeapSecond.dat"
+kind = "leap-seconds"
+size = 1628
+sha256 = "538faa9ff5b83fe17920068d7e9933b5a0610676d9aa154eab9974a902473859"
+origin = "AGI/STK LeapSecond.dat ; Orekit 13.1.10 src/test/resources/"
+licence = "AGI file format listing IERS leap seconds (factual data); IERS/USNO terms"
+attribution = "Leap-second data: IERS / USNO."
+note = "AGI LeapSecond.dat"
+used_by = ["starter data (copy)"]
+
+[[file]]
+path = "space-weather/SpaceWeather-All-v1.2_snapshot_20200224.txt"
+kind = "space-weather"
+size = 3036482
+sha256 = "f3eb9e676295bbf93566a054e95d1317de1aba2e410d209d4642dbedebf05ea2"
+origin = "https://celestrak.org/SpaceData/SpaceWeather-All-v1.2.txt (snapshot of 2020-02-24)"
+licence = "CelesTrak/CSSI publish free of charge; embedded GFZ Kp/Ap is CC BY 4.0; NOAA SWPC, NRCan F10.7"
+attribution = "Space weather: CelesTrak / Center for Space Standards and Innovation (CSSI), compiled from NOAA SWPC, GFZ Potsdam (Kp/Ap, CC BY 4.0) and NRCan (F10.7)."
+note = "CSSI SpaceWeather-All snapshot"
+used_by = ["oxbit-forces/tests/atmo_oracle.rs", "oxbit-data/tests/oracle_parity.rs (cache:atmosphere/...)", "oxbit-numerical/tests/drag_support (after the one-line path change, see docs/DATA-SOURCES.md)"]
+
+[[file]]
+path = "ephemerides/lnxp1990.430"
+kind = "ephemeris"
+size = 7459904
+sha256 = "ba8eb46bc7ac6af0b9d1dd7b3f8f5ab072ad921d01e80d1f15ce2ec4c750f036"
+origin = "https://ssd.jpl.nasa.gov/ftp/eph/planets/ascii/ ; Orekit 13.1.10 src/test/resources/cr3bp/lnxp1990.430"
+licence = "NASA/JPL planetary ephemerides, released for public use; cite Park et al. 2021 (DE440) / Folkner et al. 2014 (DE430)"
+attribution = "Planetary ephemerides: NASA Jet Propulsion Laboratory (DE series)."
+note = "JPL DE430 Chebyshev records, 1990 (Orekit cr3bp resource)"
+used_by = ["oxbit-bodies/tests/oracle.rs", "oxbit-bodies/tests/oracle_topo.rs", "oxbit-bodies/tests/analytic.rs", "oxbit-data/tests/oracle_parity.rs (cache:cr3bp/lnxp1990.430)"]
+
+[[file]]
+path = "ephemerides/unxp0007.440"
+kind = "ephemeris"
+size = 114016
+sha256 = "001348a5733460d62fba1f4ae0d354401f279812831dd6335c732033047d9bf4"
+origin = "Orekit 13.1.10 src/test/resources/2007/unxp0007.440 (JPL DE440, header edited and truncated)"
+licence = "NASA/JPL planetary ephemerides, released for public use; cite Park et al. 2021 (DE440) / Folkner et al. 2014 (DE430)"
+attribution = "Planetary ephemerides: NASA Jet Propulsion Laboratory (DE series)."
+note = "JPL DE440 excerpt for 2007 (edited header, truncated; not a full ephemeris)"
+used_by = ["starter/test excerpt (copy)"]
+
+[[file]]
+path = "ephemerides/lnxp2010.430"
+kind = "ephemeris"
+size = 32576
+sha256 = "56e93fce01774c6dd79fe6e30200d5baf52ceda8ff090d806e252b6f227032c7"
+origin = "Orekit 13.1.10 src/test/resources/orbit-determination/W3B/lnxp2010.430 (JPL DE430, truncated)"
+licence = "NASA/JPL planetary ephemerides, released for public use; cite Park et al. 2021 (DE440) / Folkner et al. 2014 (DE430)"
+attribution = "Planetary ephemerides: NASA Jet Propulsion Laboratory (DE series)."
+note = "JPL DE430 excerpt for 2010 (truncated)"
+used_by = ["starter/test excerpt (copy)"]
+
+[[file]]
+path = "gravity/egm96_to5.ascii.gz"
+kind = "gravity"
+size = 556
+sha256 = "0d90513483474019bbd1d221d338c24c80115f5adf56f4f28fd990f0acc2ac12"
+origin = "NASA GSFC / NIMA EGM96 (truncated to degree/order 5); Orekit 13.1.10 src/test/resources/potential/egm-format/"
+licence = "EGM96 is a public release of NASA GSFC and NIMA (now NGA)"
+attribution = "Gravity model: EGM96, NASA GSFC and NIMA/NGA."
+note = "EGM96 truncated"
+used_by = ["starter/test excerpt (copy)"]
+
+[[file]]
+path = "gravity/EGM2008_to2190_TideFree.ascii.gz"
+kind = "gravity"
+size = 1113
+sha256 = "5ff3c5b7575d68c8cbe77485e1b743d92d34de395ac64d7a7eedc90d4b9a75bc"
+origin = "NGA EGM2008 (tiny excerpt); Orekit 13.1.10 src/test/resources/potential/egm-format/"
+licence = "EGM2008 is a public release of the US National Geospatial-Intelligence Agency"
+attribution = "Gravity model: EGM2008, US National Geospatial-Intelligence Agency."
+note = "EGM2008 excerpt"
+used_by = ["starter/test excerpt (copy)"]
+
+[[file]]
+path = "gravity/sha.grgm1200b_sigma_truncated_5x5"
+kind = "gravity"
+size = 2135
+sha256 = "f7f6783a259866bc9b984d08914f536ba23785d0592553b4adf84658402bbb7e"
+origin = "NASA GSFC / PDS GRGM1200B (truncated 5x5); Orekit 13.1.10 src/test/resources/potential/sha-format/"
+licence = "NASA Planetary Data System product, public"
+attribution = "Lunar gravity model GRGM1200B: NASA GSFC, via the Planetary Data System."
+note = "GRGM1200B 5x5"
+used_by = ["starter/test excerpt (copy)"]
+
+[[file]]
+path = "tests/oxbit-models/vmf/VMFG_20181119.H18"
+kind = "troposphere"
+size = 668636
+sha256 = "9bc81ff34f35983d4ba169df2e9477a4b3bd19e5ce375caf719710fc347420a5"
+origin = "https://vmf.geo.tuwien.ac.at/trop_products/GRID/2.5x2/VMF1/VMF1_OP/2018/ ; Orekit 13.1.10 src/test/resources/vmf1-tropospheric-coefficients/"
+licence = "TU Wien VMF data server: free use, citation/acknowledgment required (CC BY 4.0 as stated on the server at audit time)"
+attribution = "Vienna Mapping Functions grid: J. Boehm et al., TU Wien (VMF1)."
+note = "VMF1 grid, 2018-11-19 18h"
+used_by = ["oxbit-models/tests/vienna_oracle.rs"]
+
+[[file]]
+path = "tests/oxbit-files/rinex-nav/brdc0130.22g"
+kind = "gnss"
+size = 353847
+sha256 = "dd5f3150999e41c992c0c1df3b549e6666f08962fab4aab44f92949554e36fcf"
+origin = "https://cddis.nasa.gov/archive/gnss/data/daily/2022/brdc/ ; Orekit 13.1.10 src/test/resources/rinex-nav/brdc0130.22g"
+licence = "IGS Data and Product Terms of Use: open, cite and acknowledge the IGS and CDDIS"
+attribution = "GNSS broadcast ephemeris: International GNSS Service (IGS), compiled by CDDIS/BKG."
+note = "IGS GLONASS broadcast ephemeris, day 013 of 2022"
+used_by = ["oxbit-files/tests/rinexnav_models.rs"]

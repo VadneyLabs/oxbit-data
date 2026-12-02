@@ -1,0 +1,6 @@
+oxbit-data is a collection of third-party data files, each under the terms of its originator.
+See NOTICE for the originators, MANIFEST.toml for the per-file licence and attribution text.
+
+No licence is granted by this file over third-party data. The repository layout, MANIFEST.toml, README.md and scripts/
+(the original work of Vadney Labs LLC, Copyright 2026) are licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
