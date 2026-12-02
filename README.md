@@ -18,12 +18,24 @@ private repository and is not part of this one.
 | `eop/` | IERS Earth orientation parameters (`finals2000A.all`, C04) |
 | `leap-seconds/` | `UTC-TAI.history`, `tai-utc.dat`, `LeapSecond.dat` |
 | `space-weather/` | CelesTrak/CSSI SpaceWeather-All snapshot |
-| `ephemerides/` | JPL DE430/DE440 Chebyshev records (the DE440 and 2010 DE430 files are truncated test excerpts) |
-| `gravity/` | EGM96/EGM2008/GRGM1200B excerpts |
+| `ephemerides/` | JPL DE440 binary trimmed to 1950-2100 (`linux_p1950p2100.440`, 14 MB, usable operationally) and DE430/DE440 test excerpts |
+| `gravity/` | EIGEN-6C4 degree-limited ICGEM fields (`EIGEN-6C4_to120.gfc`, `EIGEN-6C4_to360.gfc`, CC BY 4.0, complete triangles that load as full fields); EGM96/EGM2008/GRGM1200B loader-test excerpts (not full fields) |
 | `tests/<crate>/...` | large test inputs used only by one crate's tests |
 
 `MANIFEST.toml` lists every file with its kind, origin URL, licence/terms, attribution text, sha256 and the oxbit tests that use it.
 `scripts/verify.sh` checks the sha256 of every file and reports unlisted ones.
+
+## Derived files and how they were made
+
+* `ephemerides/linux_p1950p2100.440`: JPL's official `linux_p1550p2650.440` cut to the records covering 1950-2100 with
+  `tools/jpl-trim` in the oxbit repository (header span rewritten; coefficient records copied unchanged). Orekit and oxbit
+  read it by its name (`linux_p1950p2100.440`).
+* `gravity/EIGEN-6C4_to{120,360}.gfc`: ICGEM's `EIGEN-6C4.gfc` truncated with `scripts/truncate-gfc.sh <in.gfc> <degree>`.
+  Sha256 of the source file is in `MANIFEST.toml`. **These two files are a modified version of EIGEN-6C4 (truncation counts as a modification under CC BY 4.0).**
+  EIGEN-6C4 is licensed CC BY 4.0. Cite: Foerste, C., Bruinsma, S.L., Abrikosov, O., Lemoine, J.-M., Marty, J.-C., Flechtner, F., Balmino, G.,
+  Barthelmes, F., Biancale, R. (2014): EIGEN-6C4 The latest combined global gravity field model including GOCE data up to degree and order 2190
+  of GFZ Potsdam and GRGS Toulouse. GFZ Data Services. https://doi.org/10.5880/icgem.2015.1 . Obtained from ICGEM (Ince et al. 2019,
+  https://doi.org/10.5194/essd-11-647-2019). EGM2008 is deliberately not included: its redistribution terms could not be confirmed.
 
 ## Licence
 

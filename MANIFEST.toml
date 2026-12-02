@@ -155,3 +155,36 @@ licence = "IGS Data and Product Terms of Use: open, cite and acknowledge the IGS
 attribution = "GNSS broadcast ephemeris: International GNSS Service (IGS), compiled by CDDIS/BKG."
 note = "IGS GLONASS broadcast ephemeris, day 013 of 2022"
 used_by = ["oxbit-files/tests/rinexnav_models.rs"]
+
+[[file]]
+path = "ephemerides/linux_p1950p2100.440"
+kind = "ephemeris"
+size = 13966960
+sha256 = "bdb73b5759dec481b3d9609e53305d4f29ac3dd7b3383f813ed7d21621c93eb4"
+origin = "https://ssd.jpl.nasa.gov/ftp/eph/planets/Linux/de440/linux_p1550p2650.440 (sha256 29915576d0a6555766b99485ac3056ee415e86df4fce282611c31afb329ad062, 102272352 bytes), trimmed to records 4565..=6277 (JD 2433264.5 .. 2488080.5, 1949-12-14 .. 2100-01-12) with oxbit tools/jpl-trim"
+licence = "NASA/JPL Solar System Dynamics data: 'No permissions are needed. The data provided on this site are considered public domain' (https://ssd.jpl.nasa.gov/faq.html, checked 2026-12-02); no NASA/Caltech/JPL endorsement implied"
+attribution = "Planetary ephemeris DE440: Park, R. S. et al. (2021), The JPL Planetary and Lunar Ephemerides DE440 and DE441, Astronomical Journal 161:105. NASA/JPL Solar System Dynamics, https://ssd.jpl.nasa.gov. Trimmed to 1950-2100 (not the original file)."
+note = "DE440 binary (little-endian), 1713 data records; header span and the two epoch title lines rewritten, coefficients byte-identical. Positions equal the full file's bit for bit inside the span (verified with oxbit and Orekit 13.1.10)."
+used_by = ["reference/engine static data (third-body Sun/Moon/planets)"]
+
+[[file]]
+path = "gravity/EIGEN-6C4_to120.gfc"
+kind = "gravity"
+size = 550163
+sha256 = "84c13d19def987b8de278580efbb289c0eba64e719488c099d6e9e4605031f7a"
+origin = "https://icgem.gfz-potsdam.de/getmodel/gfc/7fd8fe44aa1518cd79ca84300aef4b41ddb2364aef9e82b7cdaabdb60a9053f1/EIGEN-6C4.gfc (sha256 2ac274a66a25fb25bdddcec7074669867939345ad003bbc1ece3967450d48dc1, 177702723 bytes), truncated to degree/order 120 with scripts/truncate-gfc.sh"
+licence = "CC BY 4.0 (ICGEM / GFZ Data Services, DOI 10.5880/icgem.2015.1); truncation is a modification under CC BY"
+attribution = "Gravity model EIGEN-6C4: Foerste, C., Bruinsma, S.L., Abrikosov, O., Lemoine, J.-M., Marty, J.-C., Flechtner, F., Balmino, G., Barthelmes, F., Biancale, R. (2014): EIGEN-6C4 The latest combined global gravity field model including GOCE data up to degree and order 2190 of GFZ Potsdam and GRGS Toulouse. GFZ Data Services, https://doi.org/10.5880/icgem.2015.1 . Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Distributed by ICGEM (Ince et al. 2019, doi:10.5194/essd-11-647-2019). MODIFIED: truncated to degree/order 120 by oxbit-data/scripts/truncate-gfc.sh; the original is at https://icgem.gfz-potsdam.de/."
+note = "ICGEM .gfc, tide_free, formal errors, complete triangle to 120x120 (loads as a full field); header kept, coefficients unchanged, a NOTE line added to the free-text preamble"
+used_by = ["reference/engine static data (gravity field)"]
+
+[[file]]
+path = "gravity/EIGEN-6C4_to360.gfc"
+kind = "gravity"
+size = 4839203
+sha256 = "f2c0f136f748b88161da7f0217b474f7dfb409fed4fe74e52b67a17a7d7a16eb"
+origin = "https://icgem.gfz-potsdam.de/getmodel/gfc/7fd8fe44aa1518cd79ca84300aef4b41ddb2364aef9e82b7cdaabdb60a9053f1/EIGEN-6C4.gfc (sha256 2ac274a66a25fb25bdddcec7074669867939345ad003bbc1ece3967450d48dc1, 177702723 bytes), truncated to degree/order 360 with scripts/truncate-gfc.sh"
+licence = "CC BY 4.0 (ICGEM / GFZ Data Services, DOI 10.5880/icgem.2015.1); truncation is a modification under CC BY"
+attribution = "Gravity model EIGEN-6C4: Foerste, C., Bruinsma, S.L., Abrikosov, O., Lemoine, J.-M., Marty, J.-C., Flechtner, F., Balmino, G., Barthelmes, F., Biancale, R. (2014): EIGEN-6C4 The latest combined global gravity field model including GOCE data up to degree and order 2190 of GFZ Potsdam and GRGS Toulouse. GFZ Data Services, https://doi.org/10.5880/icgem.2015.1 . Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Distributed by ICGEM (Ince et al. 2019, doi:10.5194/essd-11-647-2019). MODIFIED: truncated to degree/order 360 by oxbit-data/scripts/truncate-gfc.sh; the original is at https://icgem.gfz-potsdam.de/."
+note = "ICGEM .gfc, tide_free, formal errors, complete triangle to 360x360 (loads as a full field); header kept, coefficients unchanged, a NOTE line added to the free-text preamble"
+used_by = ["optional higher-fidelity gravity field"]

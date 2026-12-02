@@ -7,11 +7,16 @@ there; Orekit's Apache-2.0 licence applies to Orekit's own files, not to the dat
 
 * IERS (International Earth Rotation and Reference Systems Service) and the US Naval Observatory: Earth orientation
   parameters (finals2000A, EOP C04) and leap-second tables. Free use, acknowledgment requested.
-* NASA Jet Propulsion Laboratory: planetary ephemerides DE430 and DE440. Released for public use; cite Folkner et al. (2014)
-  and Park et al. (2021).
+* NASA Jet Propulsion Laboratory: planetary ephemerides DE430 and DE440. Released for public use (JPL SSD FAQ: public domain, no
+  endorsement implied); cite Folkner et al. (2014) and Park et al. (2021). DE440 is also provided trimmed to 1950-2100.
 * CelesTrak and the Center for Space Standards and Innovation (CSSI): SpaceWeather-All compilation of NOAA SWPC,
   GFZ Potsdam (Kp/Ap, CC BY 4.0, https://kp.gfz-potsdam.de) and NRCan (F10.7) data.
-* NASA GSFC / NIMA / NGA: EGM96 and EGM2008 gravity model excerpts; NASA GSFC / PDS: GRGM1200B excerpt.
+* NASA GSFC / NIMA / NGA: EGM96 and EGM2008 gravity model test excerpts (not full fields); NASA GSFC / PDS: GRGM1200B excerpt.
+* GFZ Potsdam / GRGS Toulouse, via ICGEM (GFZ Data Services): EIGEN-6C4 gravity field, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Foerste, C., Bruinsma, S.L., Abrikosov, O., Lemoine, J.-M., Marty, J.-C., Flechtner, F.,
+  Balmino, G., Barthelmes, F., Biancale, R. (2014): EIGEN-6C4 The latest combined global gravity field model including GOCE data up to degree
+  and order 2190 of GFZ Potsdam and GRGS Toulouse. GFZ Data Services, https://doi.org/10.5880/icgem.2015.1 . This repository contains
+  EIGEN-6C4_to120.gfc and EIGEN-6C4_to360.gfc, MODIFIED versions (truncated to degree/order 120 and 360; coefficients unchanged).
 * TU Wien (J. Boehm, D. Landskron): Vienna Mapping Functions grid (cite Boehm et al. 2006, Kouba 2008; the server states CC BY 4.0).
 * International GNSS Service (IGS), CDDIS and BKG: broadcast ephemeris file (IGS Data and Product Terms of Use:
   open use, cite and acknowledge the IGS).
